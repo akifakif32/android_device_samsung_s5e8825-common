@@ -115,6 +115,21 @@ def AddImage(info, basename, dest):
     Emit(info, 0, f'package_extract_file("{basename}", "{dest}");')
 
 
+def AddModelImage(info, model, basename, dest):
+    if f'RADIO/{basename}' not in info.input_zip.namelist():
+        return
+
+    data = info.input_zip.read(f'RADIO/{basename}')
+    common.ZipWriteStr(info.output_zip, basename, data)
+    image = dest.rsplit('/', 1)[-1]
+
+    def body(depth):
+        Emit(info, depth, f'ui_print("Patching {image} image for {model}...");')
+        Emit(info, depth, f'package_extract_file("{basename}", "{dest}");')
+
+    AppendGuarded(info, [ModelGuard(model)], body)
+
+
 def OTA_Assertions(info, input_zip):
     android_info = input_zip.read('OTA/android-info-extra.txt')
     required_models, required_firmwares = ParseAndroidInfo(android_info)
@@ -133,6 +148,7 @@ def OTA_InstallEnd(info):
     AddImage(info, 'dtbo.img', '/dev/block/by-name/dtbo')
     AddImage(info, 'vbmeta.img', '/dev/block/by-name/vbmeta')
     AddImage(info, 'vendor_boot.img', '/dev/block/by-name/vendor_boot')
+    AddModelImage(info, 'SC-53C', 'dtbo_jpn.img', '/dev/block/by-name/dtbo')
 
 
 def FullOTA_Assertions(info):
