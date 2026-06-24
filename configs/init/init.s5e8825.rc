@@ -107,6 +107,30 @@ on init
     write /dev/cpuset/background/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-3
 
+    # foreground-boost
+    mkdir /dev/cpuset/foreground-boost
+    copy /dev/cpuset/cpus /dev/cpuset/foreground-boost/cpus
+    copy /dev/cpuset/mems /dev/cpuset/foreground-boost/mems
+    chown system system /dev/cpuset/foreground-boost
+    chown system system /dev/cpuset/foreground-boost/cgroup.procs
+    chown system system /dev/cpuset/foreground-boost/tasks
+    chmod 0664 /dev/cpuset/foreground-boost/cgroup.procs
+    chmod 0664 /dev/cpuset/foreground-boost/tasks
+    chown system system /dev/cpuset/foreground-boost/cpus
+    chmod 0664 /dev/cpuset/foreground-boost/cpus
+    write /dev/cpuset/foreground-boost/cpus 0-7
+
+    mkdir /dev/cpuset/surfaceflinger
+    write /dev/cpuset/surfaceflinger/cpus 6-7
+    write /dev/cpuset/surfaceflinger/mems 0
+    chown system system /dev/cpuset/surfaceflinger
+    chown system system /dev/cpuset/surfaceflinger/tasks
+    chown system system /dev/cpuset/surfaceflinger/cgroup.procs
+    # set surfaceflinger to 0775 so SurfaceFlinger can touch it
+    chmod 0775 /dev/cpuset/surfaceflinger
+    chmod 0664 /dev/cpuset/surfaceflinger/tasks
+    chmod 0664 /dev/cpuset/surfaceflinger/cgroup.procs
+
     # Clear sched_util_clamp_min_rt_default
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
 
@@ -1123,7 +1147,6 @@ on property:sys.boot_completed=1
     write /sys/devices/platform/13500000.ufs/clkgate_enable 1
     write /sys/devices/platform/13500000.ufs/auto_hibern8 2000
 
-    write /dev/cpuset/system-background/cpus 6-7
     write /dev/cpuset/foreground/cpus 0-5
     write /dev/cpuset/background/cpus 0-1
 
