@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Flag indicating whether the current device allows stk sms send service via framework.
+         If true,this means that the device supports sending of stk triggered sms via the telephony.
+         This can be overridden to false for devices which can't send stk sms message via
+         framework, but would be sent via modem. -->
+    <bool name="config_stk_sms_send_support">true</bool>
+
     <string name="config_wlan_data_service_package" translatable="false">com.google.android.iwlan</string>
     <string name="config_wlan_network_service_package" translatable="false">com.google.android.iwlan</string>
     <string name="config_qualified_networks_service_package" translatable="false">com.android.telephony.qns</string>
