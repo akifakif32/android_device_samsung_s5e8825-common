@@ -523,7 +523,7 @@
             "PowerHint": "LAUNCH",
             "Node": "CPUBigMinFreq",
             "Duration": 2000,
-            "Value": "0x001ec300"
+            "Value": "0x00249f00"
         },
         {
             "PowerHint": "LAUNCH",
@@ -534,14 +534,14 @@
         {
             "PowerHint": "LAUNCH",
             "Node": "MIFMinFreq",
-            "Duration": 2000,
-            "Value": "845000"
+            "Duration": 0,
+            "Value": "1794000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "GPUMinFreq",
-            "Duration": 2000,
-            "Value": "0x000c4c70"
+            "Duration": 0,
+            "Value": "0x000dafe8"
         },
         {
             "PowerHint": "LAUNCH",
