@@ -328,6 +328,9 @@ PRODUCT_PACKAGES += android.hardware.security.keymint-service.samsung
 # Sensors
 PRODUCT_PACKAGES += android.hardware.sensors-service.samsung-multihal
 
+# Sensors - Configuration
+PRODUCT_PACKAGES += hals.conf
+
 # Sensors - Init
 PRODUCT_PACKAGES += init.s5e8825.sensors.rc
 
