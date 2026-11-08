@@ -9,7 +9,7 @@ on post-fs-data
     chown system system /data/vendor/gps/sgee
 
 # GPS daemon
-service gpsd /vendor/bin/hw/gps.sh
+service gpsd /vendor/bin/hw/gpsd /vendor/etc/gnss/gps.cfg
     class main
     user gps
     group system inet net_raw wakelock

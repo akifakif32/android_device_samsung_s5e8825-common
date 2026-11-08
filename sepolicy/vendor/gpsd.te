@@ -1,6 +1,5 @@
 allow gpsd bt_device:chr_file rw_file_perms;
 allow gpsd gnss_device:chr_file rw_file_perms;
-allow gpsd gpsd_exec:file execute_no_trans;
 allow gpsd hal_system_suspend_service:service_manager find;
 allow gpsd self:capability net_raw;
 allow gpsd self:capability2 block_suspend;

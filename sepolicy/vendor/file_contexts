@@ -53,7 +53,6 @@
 /dev/gnss_ipc                                                                               u:object_r:gnss_device:s0
 /sys/devices/soc0/machine                                                                   u:object_r:sysfs_sec_gps:s0
 /sys/devices/soc0/revision                                                                  u:object_r:sysfs_sec_gps:s0
-/vendor/bin/hw/gps.sh                                                                       u:object_r:gpsd_exec:s0
 
 # Graphics
 /dev/mali[0-9]                                                                              u:object_r:gpu_device:s0
