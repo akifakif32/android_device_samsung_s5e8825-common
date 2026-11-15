@@ -84,8 +84,7 @@ $(call soong_config_set_bool,exynos_audio,use_usb_offload,false)
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.0-impl:64 \
-    android.hardware.bluetooth@1.0-service \
+    android.hardware.bluetooth-service.samsung \
     libbt-vendor:64
 
 # Bluetooth - Configuration
