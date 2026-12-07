@@ -102,25 +102,18 @@ def AppendModelAssertion(info, models):
 
 
 def AppendFirmwareAssertion(info, model, firmwares, depth=0):
-    abort_msg = (
-        f'abort("E3004: This package requires \\"{firmwares[-1]}\\" '
-        f'bootloader; you have \\"" + {BOOTLOADER} + "\\".");'
+    latest = firmwares[-1]
+    warn_msg = (
+        f'ui_print("WARNING: You are not running {latest} firmware (have \\"" '
+        f'+ {BOOTLOADER} + "\\"). Please update to avoid issues.");'
     )
 
     if model:
         Emit(info, depth, f'if {ModelGuard(model)} then')
         depth += 1
 
-    conds = [BootloaderMismatch(firmwares)]
-    AppendGuarded(info, conds, lambda depth: Emit(info, depth, abort_msg), depth)
-
-    if len(firmwares) > 1:
-        warning = (
-            f'ui_print("WARNING: You are not running {firmwares[-1]} firmware. '
-            f'Please update to avoid issues.");'
-        )
-        conds[-1] = BootloaderMismatch(firmwares[-1:])
-        AppendGuarded(info, conds, lambda depth: Emit(info, depth, warning), depth)
+    conds = [BootloaderMismatch(firmwares[-1:])]
+    AppendGuarded(info, conds, lambda depth: Emit(info, depth, warn_msg), depth)
 
     if model:
         Emit(info, depth - 1, 'endif;')
