@@ -218,6 +218,7 @@ PRODUCT_PACKAGES += \
     CarrierConfigOverlayCommon \
     DeviceAsWebcamOverlayCommon \
     FrameworkResOverlayCommon \
+    Launcher3QuickstepOverlayCommon \
     LineageSDKOverlayCommon \
     SettingsOverlayCommon \
     SystemUIOverlayCommon \
