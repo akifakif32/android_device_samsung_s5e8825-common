@@ -31,8 +31,15 @@ bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.sap.server.enabled=true
 
 # Codec2
+debug.c2.use_dmabufheaps=1
+debug.stagefright.c2-poolmask=458752
 debug.stagefright.c2inputsurface=-1
+debug.stagefright.ccodec_delayed_params=1
+debug.stagefright.ccodec_lax_type=1
+debug.stagefright.ccodec_strict_type=1
+media.c2.dmabuf.padding=512
 media.c2.hal.selection=aidl
+ro.vendor.gpu.dataspace=1
 
 # Dalvik
 dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6,7
