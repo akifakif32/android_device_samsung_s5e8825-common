@@ -1,5 +1,4 @@
 allow hal_audio_default efs_file:dir search;
-allow hal_audio_default hal_system_suspend_service:service_manager find;
 allow hal_audio_default imei_efs_file:dir search;
 allow hal_audio_default imei_efs_file:file r_file_perms;
 allow hal_audio_default rild:unix_stream_socket connectto;
@@ -9,5 +8,7 @@ allow hal_audio_default sysfs_audio:file r_file_perms;
 get_prop(hal_audio_default, vendor_radio_prop);
 
 r_dir_file(hal_audio_default, sec_efs_file);
+
+wakelock_use(hal_audio_default)
 
 dontaudit hal_audio_default radio_prop:file { getattr map open read };
