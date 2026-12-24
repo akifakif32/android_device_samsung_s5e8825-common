@@ -1196,7 +1196,6 @@ on property:sys.boot_completed=1
     write /sys/devices/platform/13500000.ufs/clkgate_enable 1
     write /sys/devices/platform/13500000.ufs/auto_hibern8 2000
 
-    write /dev/cpuset/foreground/cpus 0-5
     write /dev/cpuset/background/cpus 0-1
 
     # Batteru
