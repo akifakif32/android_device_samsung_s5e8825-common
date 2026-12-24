@@ -7,6 +7,8 @@
 import tempfile
 
 from extract_utils.fixups_blob import (
+    BlobFixupCtx,
+    File,
     blob_fixup,
     blob_fixups_user_type,
     run_cmd,
