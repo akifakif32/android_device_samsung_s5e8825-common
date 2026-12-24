@@ -5,7 +5,9 @@
 
 #include <dlfcn.h>
 #include <string.h>
+#include <atomic>
 #include <mutex>
+#include <thread>
 #include <unordered_map>
 #include <string>
 
@@ -34,6 +36,16 @@ static const struct RIL_Env* gRealEnv = nullptr;
 
 static std::mutex gTokenMapMutex;
 static std::unordered_map<RIL_Token, int> gTokenRequestMap;
+
+// The modem only uses 5G SA and VoNR on the operators of a built-in list. This OEM command (misc,
+// send CP feature) makes the RIL replace that list with the one in customer_carrier_feature.json.
+// The RIL skips a list that the modem already has, and resets the modem once after a new one.
+static uint8_t gSendCpFeature[] = {0x11, 0x78, 0x00, 0x05, 0x00};
+static char gCpFeatureToken;
+static std::atomic<bool> gCpFeatureSent = false;
+
+// Turkey is the only country our list adds, leave the modem alone for the other SIMs.
+static constexpr char kCpFeatureMcc[] = "286";
 
 static int parseHexByte(const std::string& str, size_t start) {
     if (start + 2 > str.length()) return -1;
@@ -128,7 +140,28 @@ static std::string fixSmscAddress(const std::string& orig_smsc) {
     return smsc;
 }
 
+static void sendCpFeature() {
+    if (gCpFeatureSent.exchange(true)) return;
+
+    // Not from here, the real RIL may hold its locks while it completes a request.
+    std::thread([] {
+        gReal_onRequest_1(RIL_REQUEST_OEM_HOOK_RAW, gSendCpFeature, sizeof(gSendCpFeature),
+                          &gCpFeatureToken, 0);
+    }).detach();
+}
+
+static void Shim_OnRequestAck(RIL_Token t) {
+    if (t == &gCpFeatureToken) return;
+    gRealEnv->OnRequestAck(t);
+}
+
 static void Shim_OnRequestComplete(RIL_Token t, RIL_Errno e, void *response, size_t responselen) {
+    if (t == &gCpFeatureToken) {
+        ALOGI("sec-ril-smsc-shim: send CP feature completed, error %d", e);
+        if (e != RIL_E_SUCCESS) gCpFeatureSent = false;
+        return;
+    }
+
     int request = -1;
     {
         std::lock_guard<std::mutex> lock(gTokenMapMutex);
@@ -148,6 +181,11 @@ static void Shim_OnRequestComplete(RIL_Token t, RIL_Errno e, void *response, siz
 
         gRealEnv->OnRequestComplete(t, e, const_cast<char*>(fixed_smsc.c_str()), fixed_smsc.length() + 1);
         return;
+    }
+
+    if (request == RIL_REQUEST_GET_IMSI && e == RIL_E_SUCCESS && response != nullptr &&
+        strncmp(static_cast<const char*>(response), kCpFeatureMcc, strlen(kCpFeatureMcc)) == 0) {
+        sendCpFeature();
     }
 
     gRealEnv->OnRequestComplete(t, e, response, responselen);
@@ -187,6 +225,7 @@ const RIL_RadioFunctions* RIL_Init(const struct RIL_Env* env, int argc, char** a
 
     gRealEnv = env;
     gShimEnv = *env;
+    gShimEnv.OnRequestAck = Shim_OnRequestAck;
     gShimEnv.OnRequestComplete = Shim_OnRequestComplete;
 
     const RIL_RadioFunctions* real = gReal_RIL_Init(&gShimEnv, argc, argv);

@@ -4,6 +4,13 @@
 //
 
 prebuilt_etc {
+    name: "customer_carrier_feature.json",
+    src: "customer_carrier_feature.json",
+    sub_dir: "ril",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "sehradiomanager.conf",
     src: "sehradiomanager.conf",
     vendor: true,

@@ -296,7 +296,9 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,cbd,protocol,sipc)
 
 # RIL - Radio Configuration
-PRODUCT_PACKAGES += sehradiomanager.conf
+PRODUCT_PACKAGES += \
+    customer_carrier_feature.json \
+    sehradiomanager.conf
 
 # RIL - IMS
 $(call inherit-product, packages/modules/ImsMedia/imsmedia.mk)

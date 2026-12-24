@@ -125,6 +125,9 @@ vendor.powerhal.disp.idle_support=false
 ro.vendor.perf.scroll_opt=true
 
 # RIL
+mdc.sys.enable_smff=true
+mdc.vendor.nw_path=/vendor/etc/ril
+mdc.vendor.nw_path2=/vendor/etc/ril
 ro.carrier=unknown
 ro.radio.noril=no
 vendor.rild.libpath=/vendor/lib64/libsec-ril.so
