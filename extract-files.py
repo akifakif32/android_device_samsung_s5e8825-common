@@ -75,7 +75,19 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libwvaidl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so'),
     # GPS
-    'vendor/bin/hw/gpsd': blob_fixup().binary_regex_replace(b'libcrypto.so', b'libcryptx.so'),
+    'vendor/bin/hw/gpsd': blob_fixup()
+        # Skip the certificate fields that are only logged, newer BoringSSL moved them
+        # Before: [ldr x8, [x20]]
+        # After: [b 0x11fe78]
+        .sig_replace('88 02 40 f9 76 03 40 f9 00 01 40 f9', '2b 00 00 14 76 03 40 f9 00 01 40 f9')
+        # Store every WCDMA measured result in its own list node
+        # Before: [ubfx w4, w8, #2, #1] [mov w0, #4] ... [bl 0xc0cc8]
+        # After: [str x24, [x27]] [ldr x27, [x27, #8]] ... [nop]
+        .sig_replace('04 09 02 53 80 00 80 52 01 02 80 52 e2 03 16 aa 63 f4 19 91 a4 cc fe 97',
+                     '78 03 00 f9 7b 07 40 f9 01 02 80 52 e2 03 16 aa 63 f4 19 91 1f 20 03 d5')
+        # Before: [str x24, [x27]]
+        # After: [nop]
+        .sig_replace('78 03 00 f9 9f 0b 00 f1', '1f 20 03 d5 9f 0b 00 f1'),
     # libssl
     'vendor/lib64/libssl-tm.so': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-tm.so'),
