@@ -40,6 +40,8 @@ genfscon proc /simslot_count                                                    
 # Sensors
 genfscon sysfs /devices/virtual/sensors/light_sensor/hall_ic                                                                          u:object_r:sysfs_sensors_writable:s0
 genfscon sysfs /devices/virtual/sensors/flip_cover_detector_sensor/nfc_cover_status                                                   u:object_r:sysfs_sensors_writable:s0
+genfscon sysfs /devices/virtual/sensors/grip_sensor/noti_enable                                                                       u:object_r:sysfs_sensors_writable:s0
+genfscon sysfs /devices/virtual/sensors/grip_sensor_sub/noti_enable                                                                   u:object_r:sysfs_sensors_writable:s0
 
 # Swap
 genfscon proc /sys/vm/swappiness                                                                                                      u:object_r:proc_swappiness:s0
