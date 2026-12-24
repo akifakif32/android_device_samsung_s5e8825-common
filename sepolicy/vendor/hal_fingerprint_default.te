@@ -2,5 +2,6 @@ allow hal_fingerprint_default efs_file:file read;
 allow hal_fingerprint_default efs_file:dir search;
 allow hal_fingerprint_default sec_efs_file:dir search;
 allow hal_fingerprint_default sec_efs_file:file r_file_perms;
+r_dir_file(hal_fingerprint_default, sysfs_battery)
 allow hal_fingerprint_default sysfs_lcd_writable:dir search;
 allow hal_fingerprint_default sysfs_lcd_writable:file r_file_perms;
