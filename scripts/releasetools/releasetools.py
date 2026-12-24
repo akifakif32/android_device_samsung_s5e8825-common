@@ -10,15 +10,10 @@ import common
 
 BOOTLOADER = 'getprop("ro.boot.bootloader")'
 MODEL = 'getprop("ro.boot.em.model")'
-RADIO = '/dev/block/by-name/radio'
 INDENT = '  '
 
-SKIP_RE = re.compile(
-    r'^skip\s+modem-flash-on-firmware(?:\.(.+?))?\s*=\s*(\S+)$'
-)
 MODEL_RE = re.compile(r'^require\s+model\s*=\s*(\S+)$')
 FIRMWARE_RE = re.compile(r'^require\s+firmware(?:\.(.+?))?\s*=\s*(\S+)$')
-MODEM_RE = re.compile(r'^RADIO/modem\.bin(?:_(.+))?$')
 
 
 def SplitAlternatives(value):
@@ -57,19 +52,12 @@ def ParseAndroidInfo(android_info):
     if isinstance(android_info, bytes):
         android_info = android_info.decode('utf-8')
 
-    firmware_skips = {}
     required_models = []
     required_firmwares = []
 
     for line in android_info.splitlines():
         line = line.strip()
         if not line or line.startswith('#'):
-            continue
-
-        match = SKIP_RE.match(line)
-        if match:
-            firmwares = firmware_skips.setdefault(match.group(1), [])
-            firmwares.extend(SplitAlternatives(match.group(2)))
             continue
 
         match = MODEL_RE.match(line)
@@ -90,7 +78,7 @@ def ParseAndroidInfo(android_info):
             ):
                 required_models.append(model)
 
-    return firmware_skips, required_models, required_firmwares
+    return required_models, required_firmwares
 
 
 def AppendModelAssertion(info, models):
@@ -119,38 +107,17 @@ def AppendFirmwareAssertion(info, model, firmwares, depth=0):
         Emit(info, depth - 1, 'endif;')
 
 
-def AddImage(info, basename, dest, directory='IMAGES', depth=0):
-    data = info.input_zip.read(f'{directory}/{basename}')
+def AddImage(info, basename, dest):
+    data = info.input_zip.read(f'IMAGES/{basename}')
     common.ZipWriteStr(info.output_zip, basename, data)
     image = dest.rsplit('/', 1)[-1]
-    Emit(info, depth, f'ui_print("Patching {image} image unconditionally...");')
-    Emit(info, depth, f'package_extract_file("{basename}", "{dest}");')
-
-
-def AppendModemImage(info, model, skips, guarded, depth=0):
-    basename = 'modem.bin' if model is None else f'modem.bin_{model}'
-    conds = []
-
-    if guarded:
-        conds.append(f'{MODEL} == "{model}"')
-
-    firmwares = skips.get(None, [])
-    if model is not None:
-        firmwares = firmwares + skips.get(model, [])
-    if firmwares:
-        conds.append(BootloaderMismatch(firmwares))
-
-    AppendGuarded(
-        info,
-        conds,
-        lambda depth: AddImage(info, basename, RADIO, 'RADIO', depth),
-        depth,
-    )
+    Emit(info, 0, f'ui_print("Patching {image} image unconditionally...");')
+    Emit(info, 0, f'package_extract_file("{basename}", "{dest}");')
 
 
 def OTA_Assertions(info, input_zip):
     android_info = input_zip.read('OTA/android-info-extra.txt')
-    _, required_models, required_firmwares = ParseAndroidInfo(android_info)
+    required_models, required_firmwares = ParseAndroidInfo(android_info)
 
     if required_models:
         AppendModelAssertion(info, required_models)
@@ -166,25 +133,6 @@ def OTA_InstallEnd(info):
     AddImage(info, 'dtbo.img', '/dev/block/by-name/dtbo')
     AddImage(info, 'vbmeta.img', '/dev/block/by-name/vbmeta')
     AddImage(info, 'vendor_boot.img', '/dev/block/by-name/vendor_boot')
-
-    android_info = info.input_zip.read('OTA/android-info-extra.txt')
-    skips, _, _ = ParseAndroidInfo(android_info)
-
-    models = [
-        match.group(1)
-        for match in map(MODEM_RE.match, info.input_zip.namelist())
-        if match
-    ]
-
-    guarded = any(model is not None for model in models)
-    if models:
-        Emit(info, 0, 'if getprop("ro.boot.custom_bootloader") != "1" then')
-        for model in models:
-            if guarded and model is None:
-                continue
-
-            AppendModemImage(info, model, skips, guarded, depth=1)
-        Emit(info, 0, 'endif;')
 
 
 def FullOTA_Assertions(info):
