@@ -4,27 +4,27 @@
             "Name": "CPUBigMinFreq",
             "Path": "/dev/cluster1_freq_min",
             "Values": [
-                "2400000",
-                "2288000",
-                "2208000",
-                "2112000",
-                "2016000",
-                "1920000",
-                "1824000",
-                "1728000",
-                "1632000",
-                "1536000",
-                "1440000",
-                "1344000",
-                "1248000",
-                "1152000",
-                "1056000",
-                "960000",
-                "864000",
-                "768000",
-                "672000",
-                "533000",
-                "0"
+                "0x00249f00",
+                "0x0022e980",
+                "0x0021b100",
+                "0x00203a00",
+                "0x001ec300",
+                "0x001d4c00",
+                "0x001bd500",
+                "0x001a5e00",
+                "0x0018e700",
+                "0x00177000",
+                "0x0015f900",
+                "0x00148200",
+                "0x00130b00",
+                "0x00119400",
+                "0x00101d00",
+                "0x000ea600",
+                "0x000d2f00",
+                "0x000bb800",
+                "0x000a4100",
+                "0x00082208",
+                "0x00000000"
             ],
             "DefaultIndex": 20,
             "HoldFd": true,
@@ -34,27 +34,27 @@
             "Name": "CPUBigMaxFreq",
             "Path": "/dev/cluster1_freq_max",
             "Values": [
-                "2400000",
-                "2288000",
-                "2208000",
-                "2112000",
-                "2016000",
-                "1920000",
-                "1824000",
-                "1728000",
-                "1632000",
-                "1536000",
-                "1440000",
-                "1344000",
-                "1248000",
-                "1152000",
-                "1056000",
-                "960000",
-                "864000",
-                "768000",
-                "672000",
-                "533000",
-                "0"
+                "0x00249f00",
+                "0x0022e980",
+                "0x0021b100",
+                "0x00203a00",
+                "0x001ec300",
+                "0x001d4c00",
+                "0x001bd500",
+                "0x001a5e00",
+                "0x0018e700",
+                "0x00177000",
+                "0x0015f900",
+                "0x00148200",
+                "0x00130b00",
+                "0x00119400",
+                "0x00101d00",
+                "0x000ea600",
+                "0x000d2f00",
+                "0x000bb800",
+                "0x000a4100",
+                "0x00082208",
+                "0x00000000"
             ],
             "DefaultIndex": 20,
             "HoldFd": true,
@@ -64,23 +64,23 @@
             "Name": "CPULittleMaxFreq",
             "Path": "/dev/cluster0_freq_max",
             "Values": [
-                "2002000",
-                "1920000",
-                "1824000",
-                "1728000",
-                "1632000",
-                "1536000",
-                "1440000",
-                "1344000",
-                "1248000",
-                "1152000",
-                "1056000",
-                "960000",
-                "864000",
-                "768000",
-                "672000",
-                "533000",
-                "0"
+                "0x001e8c50",
+                "0x001d4c00",
+                "0x001bd500",
+                "0x001a5e00",
+                "0x0018e700",
+                "0x00177000",
+                "0x0015f900",
+                "0x00148200",
+                "0x00130b00",
+                "0x00119400",
+                "0x00101d00",
+                "0x000ea600",
+                "0x000d2f00",
+                "0x000bb800",
+                "0x000a4100",
+                "0x00082208",
+                "0x00000000"
             ],
             "DefaultIndex": 16,
             "HoldFd": true,
@@ -90,23 +90,23 @@
             "Name": "CPULittleMinFreq",
             "Path": "/dev/cluster0_freq_min",
             "Values": [
-                "2002000",
-                "1920000",
-                "1824000",
-                "1728000",
-                "1632000",
-                "1536000",
-                "1440000",
-                "1344000",
-                "1248000",
-                "1152000",
-                "1056000",
-                "960000",
-                "864000",
-                "768000",
-                "672000",
-                "533000",
-                "0"
+                "0x001e8c50",
+                "0x001d4c00",
+                "0x001bd500",
+                "0x001a5e00",
+                "0x0018e700",
+                "0x00177000",
+                "0x0015f900",
+                "0x00148200",
+                "0x00130b00",
+                "0x00119400",
+                "0x00101d00",
+                "0x000ea600",
+                "0x000d2f00",
+                "0x000bb800",
+                "0x000a4100",
+                "0x00082208",
+                "0x00000000"
             ],
             "DefaultIndex": 16,
             "HoldFd": true,
@@ -116,16 +116,16 @@
             "Name": "GPUMinFreq",
             "Path": "/dev/gpu_freq_min",
             "Values": [
-                "897000",
-                "806000",
-                "702000",
-                "611000",
-                "507000",
-                "403000",
-                "312000",
-                "208000",
-                "104000",
-                "0"
+                "0x000dafe8",
+                "0x000c4c70",
+                "0x000ab630",
+                "0x000952b8",
+                "0x0007bc78",
+                "0x00062638",
+                "0x0004c2c0",
+                "0x00032c80",
+                "0x00019640",
+                "0x00000000"
             ],
             "DefaultIndex": 9,
             "HoldFd": true,
@@ -135,16 +135,16 @@
             "Name": "GPUMaxFreq",
             "Path": "/dev/gpu_freq_max",
             "Values": [
-                "897000",
-                "806000",
-                "702000",
-                "611000",
-                "507000",
-                "403000",
-                "312000",
-                "208000",
-                "104000",
-                "0"
+                "0x000dafe8",
+                "0x000c4c70",
+                "0x000ab630",
+                "0x000952b8",
+                "0x0007bc78",
+                "0x00062638",
+                "0x0004c2c0",
+                "0x00032c80",
+                "0x00019640",
+                "0x00000000"
             ],
             "DefaultIndex": 9,
             "HoldFd": true,
@@ -295,7 +295,7 @@
             "PowerHint": "DISPLAY_UPDATE_IMMINENT",
             "Node": "GPUMinFreq",
             "Duration": 100,
-            "Value": "611000"
+            "Value": "0x000952b8"
         },
         {
             "PowerHint": "DISPLAY_UPDATE_IMMINENT",
@@ -307,13 +307,13 @@
             "PowerHint": "ML_ACC",
             "Node": "CPUBigMinFreq",
             "Duration": 1000,
-            "Value": "1728000"
+            "Value": "0x001a5e00"
         },
         {
             "PowerHint": "AUDIO_LAUNCH",
             "Node": "CPUBigMinFreq",
             "Duration": 3000,
-            "Value": "1344000"
+            "Value": "0x00148200"
         },
         {
             "PowerHint": "AUDIO_LAUNCH",
@@ -325,13 +325,13 @@
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPUBigMinFreq",
             "Duration": 5000,
-            "Value": "2016000"
+            "Value": "0x001ec300"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "GPUMinFreq",
             "Duration": 5000,
-            "Value": "507000"
+            "Value": "0x0007bc78"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
@@ -361,13 +361,13 @@
             "PowerHint": "CAMERA_SHOT",
             "Node": "CPUBigMinFreq",
             "Duration": 2000,
-            "Value": "1920000"
+            "Value": "0x001d4c00"
         },
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "GPUMinFreq",
             "Duration": 2000,
-            "Value": "611000"
+            "Value": "0x000952b8"
         },
         {
             "PowerHint": "CAMERA_SHOT",
@@ -391,37 +391,37 @@
             "PowerHint": "LOW_POWER",
             "Node": "CPUBigMaxFreq",
             "Duration": 0,
-            "Value": "1824000"
+            "Value": "0x001bd500"
         },
         {
             "PowerHint": "LOW_POWER",
             "Node": "CPULittleMaxFreq",
             "Duration": 0,
-            "Value": "1536000"
+            "Value": "0x00177000"
         },
         {
             "PowerHint": "LOW_POWER",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "702000"
+            "Value": "0x000ab630"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "CPUBigMaxFreq",
             "Duration": 0,
-            "Value": "2016000"
+            "Value": "0x001ec300"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "CPULittleMaxFreq",
             "Duration": 0,
-            "Value": "1824000"
+            "Value": "0x001bd500"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "507000"
+            "Value": "0x0007bc78"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -445,19 +445,19 @@
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "1440000"
+            "Value": "0x0015f900"
         },
         {
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "CPULittleMaxFreq",
             "Duration": 0,
-            "Value": "2002000"
+            "Value": "0x001e8c50"
         },
         {
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "403000"
+            "Value": "0x00062638"
         },
         {
             "PowerHint": "FIXED_PERFORMANCE",
@@ -469,13 +469,13 @@
             "PowerHint": "VR",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "702000"
+            "Value": "0x000ab630"
         },
         {
             "PowerHint": "VR",
             "Node": "CPULittleMaxFreq",
             "Duration": 0,
-            "Value": "2002000"
+            "Value": "0x001e8c50"
         },
         {
             "PowerHint": "VR",
@@ -499,19 +499,19 @@
             "PowerHint": "VR_SUSTAINED_PERFORMANCE",
             "Node": "CPUBigMaxFreq",
             "Duration": 0,
-            "Value": "1824000"
+            "Value": "0x001bd500"
         },
         {
             "PowerHint": "VR_SUSTAINED_PERFORMANCE",
             "Node": "CPULittleMaxFreq",
             "Duration": 0,
-            "Value": "1824000"
+            "Value": "0x001bd500"
         },
         {
             "PowerHint": "VR_SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "611000"
+            "Value": "0x000952b8"
         },
         {
             "PowerHint": "VR_SUSTAINED_PERFORMANCE",
@@ -523,13 +523,13 @@
             "PowerHint": "LAUNCH",
             "Node": "CPUBigMinFreq",
             "Duration": 2000,
-            "Value": "2016000"
+            "Value": "0x001ec300"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "CPULittleMinFreq",
             "Duration": 2000,
-            "Value": "1536000"
+            "Value": "0x00177000"
         },
         {
             "PowerHint": "LAUNCH",
@@ -541,7 +541,7 @@
             "PowerHint": "LAUNCH",
             "Node": "GPUMinFreq",
             "Duration": 2000,
-            "Value": "806000"
+            "Value": "0x000c4c70"
         },
         {
             "PowerHint": "LAUNCH",
@@ -577,7 +577,7 @@
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "806000"
+            "Value": "0x000c4c70"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
@@ -601,13 +601,13 @@
             "PowerHint": "INTERACTIVE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "507000"
+            "Value": "0x0007bc78"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 1500,
-            "Value": "806000"
+            "Value": "0x000c4c70"
         },
         {
             "PowerHint": "INTERACTIVE",
@@ -619,13 +619,13 @@
             "PowerHint": "DEVICE_IDLE",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "0"
+            "Value": "0x00000000"
         },
         {
             "PowerHint": "DEVICE_IDLE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "104000"
+            "Value": "0x00019640"
         },
         {
             "PowerHint": "DEVICE_IDLE",
@@ -649,25 +649,25 @@
             "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "1536000"
+            "Value": "0x00177000"
         },
         {
             "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "403000"
+            "Value": "0x00062638"
         },
         {
             "PowerHint": "CAMERA_STREAMING_SECURE",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "1920000"
+            "Value": "0x001d4c00"
         },
         {
             "PowerHint": "CAMERA_STREAMING_SECURE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "507000"
+            "Value": "0x0007bc78"
         },
         {
             "PowerHint": "CAMERA_STREAMING_SECURE",
@@ -679,37 +679,37 @@
             "PowerHint": "CAMERA_STREAMING_LOW",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "1728000"
+            "Value": "0x001a5e00"
         },
         {
             "PowerHint": "CAMERA_STREAMING_LOW",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "403000"
+            "Value": "0x00062638"
         },
         {
             "PowerHint": "CAMERA_STREAMING_MID",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "1824000"
+            "Value": "0x001bd500"
         },
         {
             "PowerHint": "CAMERA_STREAMING_MID",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "507000"
+            "Value": "0x0007bc78"
         },
         {
             "PowerHint": "CAMERA_STREAMING_HIGH",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "2016000"
+            "Value": "0x001ec300"
         },
         {
             "PowerHint": "CAMERA_STREAMING_HIGH",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "611000"
+            "Value": "0x000952b8"
         },
         {
             "PowerHint": "CAMERA_STREAMING_HIGH",
@@ -721,19 +721,19 @@
             "PowerHint": "GAME",
             "Node": "CPUBigMinFreq",
             "Duration": 0,
-            "Value": "1920000"
+            "Value": "0x001d4c00"
         },
         {
             "PowerHint": "GAME",
             "Node": "CPULittleMinFreq",
             "Duration": 0,
-            "Value": "1440000"
+            "Value": "0x0015f900"
         },
         {
             "PowerHint": "GAME",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "702000"
+            "Value": "0x000ab630"
         },
         {
             "PowerHint": "GAME",
@@ -763,13 +763,13 @@
             "PowerHint": "GAME_LOADING",
             "Node": "CPUBigMinFreq",
             "Duration": 2000,
-            "Value": "2016000"
+            "Value": "0x001ec300"
         },
         {
             "PowerHint": "GAME_LOADING",
             "Node": "GPUMinFreq",
             "Duration": 2000,
-            "Value": "507000"
+            "Value": "0x0007bc78"
         },
         {
             "PowerHint": "GAME_LOADING",
