@@ -30,6 +30,10 @@
     <!-- Enable ACS (auto channel selection) for softap -->
     <bool translatable="false" name="config_wifi_softap_acs_supported">false</bool>
 
+    <!-- List of allowed channels in 5GHz band for softap. Without ACS a random one is picked and
+         hostapd can only start on the lower channel of a 40 MHz pair. -->
+    <string translatable="false" name="config_wifiSoftap5gChannelList">36,44,149,157</string>
+
     <!-- Boolean indicating whether the wifi chipset has 5GHz frequency band support -->
     <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
 
