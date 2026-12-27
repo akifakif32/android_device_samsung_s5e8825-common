@@ -51,6 +51,9 @@ genfscon sysfs /class/video4linux                                               
 genfscon sysfs /devices/platform/mfc/video4linux/video6/name                                                                          u:object_r:sysfs_v4l:s0
 genfscon sysfs /devices/platform/mfc/video4linux/video7/name                                                                          u:object_r:sysfs_v4l:s0
 
+# Thermal
+genfscon sysfs /devices/virtual/sec/sec-ap-thermistor/temperature                                                                     u:object_r:sysfs_thermal:s0
+
 # USB
 genfscon sysfs /devices/platform/13200000.usb/13200000.dwc3/udc/13200000.dwc3/current_speed                                           u:object_r:sysfs_usb:s0
 

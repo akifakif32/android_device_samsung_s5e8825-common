@@ -794,6 +794,70 @@
             "Node": "ForegroundShare",
             "Duration": 2000,
             "Value": "4096"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_SEVERE",
+            "Node": "CPUBigMaxFreq",
+            "Duration": 0,
+            "Value": "0x001ec300"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_SEVERE",
+            "Node": "CPULittleMaxFreq",
+            "Duration": 0,
+            "Value": "0x001bd500"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_SEVERE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "0x000ab630"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Type": "EndHint",
+            "Value": "THERMAL_VIRTUAL-SKIN_SEVERE"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Node": "CPUBigMaxFreq",
+            "Duration": 0,
+            "Value": "0x0018e700"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Node": "CPULittleMaxFreq",
+            "Duration": 0,
+            "Value": "0x00177000"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_CRITICAL",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "0x0007bc78"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Type": "EndHint",
+            "Value": "THERMAL_VIRTUAL-SKIN_CRITICAL"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Node": "CPUBigMaxFreq",
+            "Duration": 0,
+            "Value": "0x00130b00"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Node": "CPULittleMaxFreq",
+            "Duration": 0,
+            "Value": "0x00130b00"
+        },
+        {
+            "PowerHint": "THERMAL_VIRTUAL-SKIN_EMERGENCY",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "0x00062638"
         }
     ]
 }
