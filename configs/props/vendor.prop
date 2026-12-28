@@ -61,9 +61,9 @@ fs_mgr.overlayfs.prefer_cache_backing_storage=true
 # Graphics
 debug.renderengine.backend=skiavkthreaded
 debug.sf.early.app.duration=13000000
-debug.sf.early.sf.duration=7333333
+debug.sf.early.sf.duration=10500000
 debug.sf.earlyGl.app.duration=13000000
-debug.sf.earlyGl.sf.duration=7333333
+debug.sf.earlyGl.sf.duration=10500000
 debug.sf.latch_unsignaled=1
 debug.sf.late.app.duration=13000000
 debug.sf.late.sf.duration=4000000
