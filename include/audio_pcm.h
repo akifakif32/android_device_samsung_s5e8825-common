@@ -104,8 +104,8 @@
 /* Default values for CP Voice Recording PCM Configuration */
 #define DEFAULT_VOICE_REC_CHANNELS 2                      // Stereo
 #define DEFAULT_VOICE_REC_SAMPLINGRATE SAMPLING_RATE_SWB  // 32KHz
-#define DEFAULT_VOICE_REC_PERIODSIZE 2048                 // 20ms as rate is 32KHz
-#define DEFAULT_VOICE_REC_PERIODCOUNT 2
+#define DEFAULT_VOICE_REC_PERIODSIZE 640                  // 20ms as rate is 32KHz
+#define DEFAULT_VOICE_REC_PERIODCOUNT 4
 #define DEFAULT_VOICE_REC_FORMAT PCM_FORMAT_S16_LE  // 16bit PCM
 
 /* Default values for FM Recording PCM Configuration */
@@ -625,7 +625,7 @@ struct pcm_config pcm_config_vc_quad_mic_capture = {
 #endif
 
 // PCM Configurations for Voice Call/TelephonyRx Recording Stream
-#define CALL_RECORD_CARD SOUND_CARD2
+#define CALL_RECORD_CARD SOUND_CARD0
 #define CALL_RECORD_DEVICE SOUND_DEVICE_CALL_RECORD
 
 #define CALL_RECORD_CHANNELS DEFAULT_VOICE_REC_CHANNELS
