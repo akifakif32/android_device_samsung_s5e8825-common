@@ -52,7 +52,7 @@
             <item value="source=GERAN|UTRAN|EUTRAN|NGRAN|IWLAN, target=GERAN|UTRAN|EUTRAN|NGRAN|IWLAN, type=disallowed" />
         </string-array>
     </carrier_config>
-    <carrier_config mcc="432" mnc="08">
+    <carrier_config imsi="^43208.*$">
         <!-- Shatel Mobile runs on Irancell's network, show its own name -->
         <boolean name="carrier_name_override_bool" value="true" />
         <string name="carrier_name_string">Shatel Mobile</string>
