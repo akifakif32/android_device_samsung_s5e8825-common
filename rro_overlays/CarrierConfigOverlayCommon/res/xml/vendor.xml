@@ -37,6 +37,21 @@
     <carrier_config mcc="286">
         <boolean name="vonr_enabled_bool" value="true" />
     </carrier_config>
+    <carrier_config imsi="^(28603|50502|50503|5250[12]).*$">
+        <!-- Turk Telekom, Optus, Vodafone Australia and Singtel refuse to move IMS between 5G SA
+             and Wi-Fi, connect it again instead -->
+        <string-array name="iwlan_handover_policy_string_array" num="3">
+            <item value="source=NGRAN, target=IWLAN, type=disallowed" />
+            <item value="source=IWLAN, target=NGRAN, type=disallowed" />
+            <item value="source=GERAN|UTRAN|EUTRAN|NGRAN|IWLAN, target=GERAN|UTRAN|EUTRAN|NGRAN|IWLAN, type=allowed" />
+        </string-array>
+    </carrier_config>
+    <carrier_config imsi="^52505.*$">
+        <!-- StarHub refuses it on 4G too -->
+        <string-array name="iwlan_handover_policy_string_array" num="1">
+            <item value="source=GERAN|UTRAN|EUTRAN|NGRAN|IWLAN, target=GERAN|UTRAN|EUTRAN|NGRAN|IWLAN, type=disallowed" />
+        </string-array>
+    </carrier_config>
     <carrier_config mcc="432" mnc="08">
         <!-- Shatel Mobile runs on Irancell's network, show its own name -->
         <boolean name="carrier_name_override_bool" value="true" />
