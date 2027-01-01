@@ -339,9 +339,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(COMMON_PATH) \
     bootable/deprecated-ota \
     hardware/google/interfaces \
-    hardware/google/pixel/pixelstats \
     hardware/google/pixel/power-libperfmgr \
-    hardware/google/pixel/thermal \
     hardware/samsung \
     hardware/samsung_slsi-linaro/exynos/cpboot_v3 \
     hardware/samsung_slsi/libbt \
@@ -349,12 +347,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/samsung_slsi-linaro/exynos/libaudio/audiohal_comv1 \
     hardware/samsung_slsi-linaro/exynos/libaudio/audiohal_comv1/proxy \
     hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib
-
-# Thermal
-PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.pixel \
-    thermal_info_config.json \
-    thermal_symlinks
 
 # Touch HAL
 PRODUCT_PACKAGES += vendor.lineage.touch-service.samsung
